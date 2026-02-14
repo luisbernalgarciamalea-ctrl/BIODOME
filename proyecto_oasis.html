@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIODOME — Living Ecosystems</title>
+
+<style>
+:root{
+    --bg:#050a0e;
+    --panel:#0d1b23;
+    --border:#1f3a44;
+    --accent:#4fd1c5;
+    --accent2:#63e6be;
+    --text:#e6f2f1;
+    --muted:#9fb7b5;
+    --glass-bg:rgba(8,18,26,0.72);
+    --glass-border:rgba(99,230,190,0.18);
+}
+
+/* RESET */
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    margin:0;
+    font-family:Inter,system-ui,sans-serif;
+    background:radial-gradient(circle at top,#0f2731,#050a0e);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(5,10,14,.92);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+    z-index:100;
+    opacity:0;
+    animation:fadeIn 0.6s ease forwards;
+}
+
+.nav-inner{
+    max-width:1200px;
+    margin:auto;
+    padding:16px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* LOGO (solo símbolo) */
+.logo img{
+    height:40px;
+    filter:drop-shadow(0 0 12px rgba(79,209,197,.6));
+    transform:translateY(4px);
+}
+
+.logo-text{
+    font-weight:700;
+    letter-spacing:.18em;
+    font-size:1rem;
+    color:var(--text);
+    text-transform:uppercase;
+    opacity:0;
+    animation:fadeIn 0.8s ease forwards 0.2s;
+}
+
+nav a{
+    color:var(--text);
+    text-decoration:none;
+    margin-left:24px;
+    font-size:.95em;
+    position:relative;
+}
+nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-4px;
+    width:0;
+    height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    border-radius:999px;
+    transition:width .2s ease;
+}
+nav a:hover{color:var(--accent)}
+nav a:hover::after{width:100%}
+
+.cart-btn{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    border:none;
+    padding:8px 18px;
+    border-radius:20px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 10px 24px rgba(79,209,197,.45);
+}
+
+/* SECCIONES */
+section, header{
+    padding:100px 10%;
+    opacity:0;
+    animation:fadeInUp 0.8s ease forwards;
+}
+
+header{
+    padding-top:160px;
+    background:
+        linear-gradient(to bottom,rgba(5,10,14,.7),rgba(5,10,14,.95)),
+        url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+}
+
+h1{font-size:3em;max-width:700px}
+h2{font-size:2.2em;margin-bottom:20px}
+p{color:var(--muted)}
+
+.cta{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 28px;
+    border-radius:30px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#001;
+    font-weight:600;
+    text-decoration:none;
+    transform:translateY(10px);
+    opacity:0;
+    animation:fadeInUp 0.8s ease forwards 0.4s;
+}
+
+/* GLASS PANELS */
+.panel{
+    background:var(--glass-bg);
+    border-radius:26px;
+    padding:30px;
+    border:1px solid var(--glass-border);
+    box-shadow:0 24px 60px rgba(0,0,0,.7);
+    backdrop-filter:blur(22px);
+}
+
+/* PRODUCTOS */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.product{
+    background:linear-gradient(145deg,rgba(15,31,40,0.9),rgba(5,10,14,0.98));
+    border:1px solid var(--border);
+    border-radius:26px;
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 22px 50px rgba(0,0,0,.85);
+    transform:translateY(20px) perspective(800px) rotateX(6deg);
+    transform-origin:top center;
+    transition:
+        transform .35s cubic-bezier(.19,1,.22,1),
+        box-shadow .35s ease,
+        border-color .25s ease,
+        background .25s ease;
+    opacity:0;
+    animation:fadeInUp 0.8s ease forwards 0.25s;
+}
+
+.product:hover{
+    transform:translateY(-6px) perspective(900px) rotateX(0deg) scale(1.02);
+    box-shadow:0 30px 70px rgba(0,0,0,.95);
+    border-color:var(--accent);
+    background:linear-gradient(145deg,rgba(18,46,58,0.95),rgba(5,10,14,1));
+}
+
+.tag{
+    font-size:.8em;
+    padding:6px 14px;
+    border-radius:20px;
+    background:rgba(79,209,197,.15);
+    color:var(--accent);
+    border:1px solid rgba(79,209,197,.4);
+    width:fit-content;
+    margin-bottom:14px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+}
+
+.price{
+    font-size:2em;
+    font-weight:700;
+    margin:20px 0;
+}
+
+.product ul{
+    padding-left:18px;
+    margin-bottom:18px;
+    color:var(--muted);
+}
+
+.buy{
+    margin-top:auto;
+    padding:14px;
+    border-radius:16px;
+    background:linear-gradient(90deg,#38bdf8,#4fd1c5);
+    color:#001;
+    font-weight:600;
+    text-decoration:none;
+    text-align:center;
+    box-shadow:0 16px 40px rgba(56,189,248,.5);
+    transition:transform .2s ease, box-shadow .2s ease;
+}
+.buy:hover{
+    transform:translateY(-2px);
+    box-shadow:0 22px 55px rgba(56,189,248,.7);
+}
+
+/* CHECKOUT */
+#checkout{display:none}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+    padding:12px 0;
+}
+
+.remove{
+    color:#ff6b6b;
+    cursor:pointer;
+    font-size:.85em;
+}
+
+button{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    border:none;
+    padding:14px 26px;
+    border-radius:20px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 16px 40px rgba(79,209,197,.5);
+}
+
+/* FOOTER */
+footer{
+    padding:40px 10%;
+    background:#020406;
+    color:#7f9c9a;
+    font-size:.85rem;
+    border-top:1px solid #050a0e;
+}
+
+/* ANIMACIONES */
+@keyframes fadeInUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <div class="logo">
+            <!-- Logo solo símbolo -->
+            <img src="biodome-logo.png" alt="BIODOME Logo">
+            <span class="logo-text">BIODOME</span>
+        </div>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#impact">Impact</a>
+            <a href="#about">About</a>
+            <button class="cart-btn" onclick="openCheckout()">Cart (<span id='cart-count'>0</span>)</button>
+        </div>
+    </div>
+</nav>
+
+<header id="home">
+    <h1>Living ecosystems for modern spaces</h1>
+    <p>Diseñamos sistemas vivos autosuficientes que integran hidroponía, ecosistemas acuáticos y energía solar, pensados para integrarse de forma natural en hogares, oficinas y espacios híbridos.</p>
+    <a class="cta" href="#products">Explore systems</a>
+</header>
+
+<section id="products">
+    <h2>Products</h2>
+    <div class="grid" id="product-list"></div>
+</section>
+
+<section id="checkout">
+    <h2>Checkout</h2>
+    <div class="panel" id="cart-items"></div>
+    <h3 style="margin-top:18px;">Total: <span id="total">0</span> €</h3>
+    <button onclick="stripeCheckout()" style="margin-top:16px;">Proceed to payment</button>
+</section>
+
+<section id="impact">
+    <h2>Impact</h2>
+    <div class="panel">
+        <p>
+            Cada BIODOME vendido financia la instalación de sistemas hidropónicos adaptados a comunidades con acceso limitado a suelo fértil.
+            Nuestro objetivo no es solo llevar agricultura regenerativa a espacios premium, sino también democratizar la producción de alimentos
+            frescos en contextos donde la tierra, el agua o la infraestructura son un reto.
+        </p>
+        <p style="margin-top:10px;">
+            Trabajamos en modelos de bajo mantenimiento, fáciles de reparar y con componentes estandarizados, para que cualquier comunidad pueda
+            mantener sus sistemas activos durante años. Creemos en una tecnología que no solo se ve bien, sino que cambia realidades.
+        </p>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About</h2>
+    <div class="panel">
+        <p>
+            BIODOME nace con una idea simple: los sistemas vivos no deberían parecer máquinas frías, sino ecosistemas que conviven con las personas.
+            Diseñamos productos duraderos, reparables y pensados para integrarse en la vida diaria sin ruido, sin fricción y sin necesidad de ser expertos.
+        </p>
+        <p style="margin-top:10px;">
+            Cada módulo BIODOME está construido con una filosofía clara: transparencia en el funcionamiento, acceso a recambios, documentación abierta
+            y una estética que no se esconde. No queremos dispositivos desechables, sino piezas que puedas mantener, mejorar y, si quieres, hackear.
+        </p>
+        <p style="margin-top:10px;">
+            Nuestro enfoque combina ingeniería, biología y diseño de producto para crear ecosistemas autosuficientes que respetan el tiempo de las personas
+            y el planeta. Menos consumo, más vida.
+        </p>
+    </div>
+</section>
+
+<footer>
+    BIODOME © 2026 — Living ecosystems. Designed to last.
+</footer>
+
+<script>
+/* PRODUCTOS */
+const products = [
+    {tag:"Entry", name:"BIODOME One", price:649, features:["3 cestas","Iluminación LED optimizada"]},
+    {tag:"Popular", name:"BIODOME Home", price:949, features:["5 cestas","Filtro biológico integrado"]},
+    {tag:"Best seller", name:"BIODOME Core", price:1299, features:["8 cestas","Módulo solar + batería"]},
+    {tag:"Professional", name:"BIODOME Pro", price:2199, features:["12+ cestas","Autonomía total y expansión"]}
+];
+
+function renderProducts(){
+    const container = document.getElementById("product-list");
+    container.innerHTML = "";
+
+    products.forEach((p,i)=>{
+        const card = document.createElement("div");
+        card.className = "product";
+        card.innerHTML = `
+            <span class="tag">${p.tag}</span>
+            <h3>${p.name}</h3>
+            <div class="price">${p.price} €</div>
+            <ul>${p.features.map(f=>`<li>${f}</li>`).join("")}</ul>
+            <a href="#" class="buy" data-index="${i}">Add to cart</a>
+        `;
+        container.appendChild(card);
+    });
+
+    document.querySelectorAll(".buy").forEach(btn=>{
+        btn.addEventListener("click",e=>{
+            e.preventDefault();
+            const i = btn.dataset.index;
+            addToCart(products[i].name, products[i].price);
+        });
+    });
+}
+
+/* CARRITO */
+let cart = JSON.parse(localStorage.getItem("biodome_cart")) || [];
+updateCart();
+
+function addToCart(name, price){
+    cart.push({name, price});
+    saveCart();
+}
+
+function saveCart(){
+    localStorage.setItem("biodome_cart", JSON.stringify(cart));
+    updateCart();
+}
+
+function updateCart(){
+    document.getElementById("cart-count").textContent = cart.length;
+}
+
+function openCheckout(){
+    document.getElementById("checkout").style.display = "block";
+    renderCheckout();
+    document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+function renderCheckout(){
+    const box = document.getElementById("cart-items");
+    box.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item,i)=>{
+        total += item.price;
+        box.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name} — ${item.price} €</span>
+                <span class="remove" onclick="removeItem(${i})">Remove</span>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").textContent = total;
+}
+
+function removeItem(i){
+    cart.splice(i,1);
+    saveCart();
+    renderCheckout();
+}
+
+function stripeCheckout(){
+    alert("Redirecting to Stripe Checkout (demo)");
+}
+
+/* INIT */
+renderProducts();
+renderCheckout();
+</script>
+
+</body>
+</html>
